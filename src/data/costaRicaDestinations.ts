@@ -37,16 +37,15 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     wikiTitle: 'Arenal_Volcano',
     photoQuery: 'Arenal Volcano La Fortuna Costa Rica',
     description:
-      '3 nights (Apr 3–6): Arenal Volcano views, hot springs, hanging bridges, waterfall, coffee/cacao & wildlife.',
+      '2 nights (Apr 3–5): Arenal Volcano views, hot springs, hanging bridges, waterfall & wildlife.',
     longDescription:
-      'Your 3-night northern rainforest base (Sat, Apr 3 – Tue, Apr 6). Arrive Saturday afternoon and unwind in geothermal hot springs. Start early Sunday for the clearest Arenal Volcano cone views along hanging bridges and La Fortuna Waterfall, followed by coffee/cacao, adventure, or wildlife walks Monday before heading south to the coast Tuesday morning.',
+      'Your 2-night northern rainforest base (Sat, Apr 3 – Mon, Apr 5). Arrive Saturday afternoon and unwind in geothermal hot springs. Spend Sunday soaking up Arenal Volcano cone views, Mistico Hanging Bridges, La Fortuna Waterfall, and a coffee/cacao or sloth walk before heading south to the beach Monday morning.',
     highlights: [
       'Sat, Apr 3: Arrive from SJO (~2.5–3.5 hrs) & soak in volcanic hot springs',
-      'Sun, Apr 4: Early Arenal volcano views, hanging bridges & La Fortuna Waterfall',
-      'Mon, Apr 5: Coffee/cacao tour, adventure activity, or guided wildlife walk',
-      'Tue, Apr 6: Morning departure south to Playa Blanca / Punta Leona',
+      'Sun, Apr 4: Early Arenal volcano views, hanging bridges, waterfall & coffee/sloth walk',
+      'Mon, Apr 5: Morning departure south to Playa Blanca / Punta Leona',
     ],
-    bestTimeToVisit: 'Sat, Apr 3 – Tue, Apr 6 (3 nights)',
+    bestTimeToVisit: 'Sat, Apr 3 – Mon, Apr 5 (2 nights)',
     suggestedHotels: [
       'Tabacón Thermal Resort & Spa',
       'Nayara Springs',
@@ -64,16 +63,17 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     wikiTitle: 'Garabito',
     photoQuery: 'Playa Blanca Punta Leona Costa Rica',
     description:
-      '2 nights (Apr 6–8): Central Pacific white-sand cove, Wed Costa Cat Tortuga Island catamaran & beach relaxation.',
+      '3 nights (Apr 5–8): Central Pacific white-sand cove, beach days & Wed Costa Cat Tortuga Island catamaran.',
     longDescription:
-      'Your 2-night Central Pacific coastal base (Tue, Apr 6 – Thu, Apr 8), featuring Wednesday’s full-day Costa Cat Cruises catamaran to Tortuga Island from Safe Harbor Marina, Los Sueños Resort (check-in 7:15 AM, depart 7:45 AM, return 3:45 PM; ~45-min crossing each way) and a relaxed Thursday morning beach/pool session before driving back to San José / Escazú late afternoon. Note (late 2026): Public parking and visitor access at Playa Blanca / Punta Leona faced restrictions pending impact studies — confirm current open status and backup beach/pool options (Playa Mantas or resort access).',
+      'Your 3-night Central Pacific coastal base (Mon, Apr 5 – Thu, Apr 8), featuring a full beach/coastal day Tuesday, Wednesday’s full-day Costa Cat Cruises catamaran to Tortuga Island from Safe Harbor Marina, Los Sueños Resort (check-in 7:15 AM, depart 7:45 AM, return 3:45 PM; ~45-min crossing each way), and a relaxed Thursday morning beach/pool session before driving back to San José / Escazú late afternoon. Note (late 2026): Public parking and visitor access at Playa Blanca / Punta Leona faced restrictions pending impact studies — confirm current open status and backup beach/pool options (Playa Mantas or resort access).',
     highlights: [
-      'Tue, Apr 6: Drive south to Central Pacific; afternoon beach/pool & sunset dinner',
+      'Mon, Apr 5: Drive south to Central Pacific; afternoon beach/pool & sunset',
+      'Tue, Apr 6: Full beach/pool day, wildlife spotting (Carara) or Villa Caletas sunset',
       'Wed, Apr 7: Costa Cat Tortuga Island catamaran (snorkeling, banana boat, hike, lunch)',
-      'Thu, Apr 8: Morning beach/pool & depart ~3:00 PM for San José / Escazú',
+      'Thu, Apr 8: Relaxed morning beach/pool & depart ~3:00 PM for San José / Escazú',
       'Verify before April: Playa Blanca access/parking status & Costa Cat pickup/boat assignment',
     ],
-    bestTimeToVisit: 'Tue, Apr 6 – Thu, Apr 8 (2 nights)',
+    bestTimeToVisit: 'Mon, Apr 5 – Thu, Apr 8 (3 nights)',
     suggestedHotels: [
       'Hotel Punta Leona Beach Club & Nature Resort',
       'Villa Caletas Hotel',
@@ -759,20 +759,20 @@ export const DEFAULT_STARTER_STOPS: ItineraryStop[] = [
     destinationId: 'la-fortuna',
     hotel: 'Tabacón Thermal Resort & Spa',
     arrivalDateTime: '2027-04-03T17:25',
-    departureDateTime: '2027-04-06T09:00',
+    departureDateTime: '2027-04-05T09:00',
     transportToNext: 'drive',
     notes:
-      'Apr 3: Hot springs · Apr 4: Arenal, bridges & waterfall · Apr 5: Coffee/cacao/wildlife',
+      'Apr 3: Hot springs · Apr 4: Arenal, hanging bridges, waterfall & coffee/sloth walk',
   },
   {
     id: 'stop-playa-blanca',
     destinationId: 'playa-blanca-punta-leona',
     hotel: 'Hotel Punta Leona Beach Club & Nature Resort',
-    arrivalDateTime: '2027-04-06T12:30',
+    arrivalDateTime: '2027-04-05T12:30',
     departureDateTime: '2027-04-08T15:00',
     transportToNext: 'drive',
     notes:
-      'Apr 6: Arrive & beach/pool · Apr 7: Costa Cat Tortuga Island (7:15 AM–3:45 PM) · Apr 8: Morning beach, depart ~3 PM for San José',
+      'Apr 5: Arrive & beach/pool · Apr 6: Full beach & sunset day · Apr 7: Costa Cat Tortuga Island (7:15 AM–3:45 PM) · Apr 8: Morning beach, depart ~3 PM',
   },
   {
     id: 'stop-sjo-ret',

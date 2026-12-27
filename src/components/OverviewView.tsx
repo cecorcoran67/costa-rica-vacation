@@ -141,13 +141,13 @@ export function OverviewView({
     {
       key: 'La Fortuna' as const,
       title: 'La Fortuna / Arenal Options',
-      subtitle: 'Sat, Apr 3 – Tue, Apr 6 · Volcano, hot springs, waterfalls & adventure',
+      subtitle: 'Sat, Apr 3 – Mon, Apr 5 (2 nights) · Volcano, hot springs, waterfalls & wildlife',
       items: groupedOptions['La Fortuna'],
     },
     {
       key: 'Playa Blanca' as const,
       title: 'Playa Blanca / Punta Leona Options',
-      subtitle: 'Tue, Apr 6 – Thu, Apr 8 · Wed Tortuga Island catamaran, beaches & wildlife',
+      subtitle: 'Mon, Apr 5 – Thu, Apr 8 (3 nights) · Beach days, wildlife & Wed Tortuga Island catamaran',
       items: groupedOptions['Playa Blanca'],
     },
     {
