@@ -163,6 +163,11 @@ export async function fetchDestinationPhotos(
     .filter(Boolean)
     .map((url) => ({ url, caption: destination.name }));
 
+  // If the destination already has curated photos (and no search query), use them directly
+  if (customPhotos.length > 0 && !destination.photoQuery && !destination.wikiTitle) {
+    return customPhotos;
+  }
+
   const cacheKey = `${destination.id}:${destination.photoQuery || ''}:${destination.wikiTitle || ''}`;
   const cached = photoCache.get(cacheKey);
   if (cached) {

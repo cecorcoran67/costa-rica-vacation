@@ -678,7 +678,14 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     region: 'San José / Escazú',
     lat: 9.9419,
     lng: -84.1476,
-    photoQuery: 'casino roulette poker nightlife',
+    photos: [
+      'https://casinoescazu.com/wp-content/uploads/2022/10/gcescazu-home-1.jpg',
+      'https://casinoescazu.com/wp-content/uploads/2022/10/gcescazu-home-2.jpg',
+      'https://casinoescazu.com/wp-content/uploads/2022/10/gcescazu-home-3.jpg',
+      'https://casinoescazu.com/wp-content/uploads/2022/10/gcescazu-rest-2-1024x683.jpg',
+      'https://casinoescazu.com/wp-content/uploads/2022/10/gcescazu-rest-3-1024x683.jpg',
+      'https://casinoescazu.com/wp-content/uploads/2022/10/gcescazu-rest-4-1024x683.jpg',
+    ],
     description:
       'Full-service casino (blackjack, roulette, poker & slots) with lounge dining right off Route 27.',
     longDescription:
