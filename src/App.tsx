@@ -226,6 +226,11 @@ export default function App() {
     [destinationsById]
   );
 
+  const sjoDest = useMemo(
+    () => destinationsById.get('san-jose') ?? null,
+    [destinationsById]
+  );
+
   const getDriveFromNearestBase = (dest: Destination) => {
     const candidates: Array<{
       baseName: string;
@@ -247,6 +252,15 @@ export default function App() {
       candidates.push({
         baseName: 'Playa Blanca / Punta Leona',
         shortLabel: 'Playa Blanca',
+        durationMinutes: est.durationMinutes,
+      });
+    }
+
+    if (sjoDest && dest.id !== sjoDest.id) {
+      const est = estimateTravel(sjoDest, dest, 'drive');
+      candidates.push({
+        baseName: 'San José (SJO Airport)',
+        shortLabel: 'SJO',
         durationMinutes: est.durationMinutes,
       });
     }

@@ -650,6 +650,92 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     suggestedHotels: ['Day stop from Playa Blanca / Punta Leona'],
     tags: ['playa blanca', 'beach', 'tide pools', 'quiet', 'surf'],
   },
+  // --- San José / SJO Late-Afternoon & Evening Spots ---
+  {
+    id: 'avenida-escazu',
+    name: 'Avenida Escazú',
+    region: 'San José / Escazú',
+    lat: 9.9412,
+    lng: -84.1516,
+    photoQuery: 'Escazu San Jose Costa Rica',
+    description:
+      'Upscale open-air dining, wine bars & last-minute shopping right off Route 27 on the way in from the coast.',
+    longDescription:
+      'Conveniently located on the west side of San José right off Route 27 (no downtown traffic required), Avenida Escazú is an open-air lifestyle plaza packed with restaurants, wine bars, specialty coffee, and souvenir boutiques open late into the evening.',
+    highlights: [
+      'Right off Route 27 on your drive back from Playa Blanca',
+      'Great farewell dinner restaurants, craft cocktails & cafés',
+      'Open-air boutiques & coffee shopping until 9–10 PM',
+    ],
+    bestTimeToVisit: 'Late afternoon & evening (day before departure)',
+    expectedCost: 'Free to walk · ~$20–$45 dining',
+    suggestedHotels: ['AC Hotel San José Escazú', 'Sheraton San José Hotel'],
+    tags: ['san jose', 'sjo', 'escazu', 'dining', 'shopping', 'evening'],
+  },
+  {
+    id: 'sheraton-casino-escazu',
+    name: 'Sheraton San José & Grand Casino Escazú',
+    region: 'San José / Escazú',
+    lat: 9.9419,
+    lng: -84.1476,
+    photoQuery: 'San Jose Costa Rica hotel nightlife',
+    description:
+      'Full-service casino (slots & table games), rooftop bar, and upscale airport-side hotel right off Route 27.',
+    longDescription:
+      'Located right next to Avenida Escazú and Multiplaza off Route 27, the Sheraton San José houses the Grand Casino Escazú (blackjack, roulette, poker, and slots) plus a lively rooftop lounge — an easy evening stop or final-night hotel before heading to SJO.',
+    highlights: [
+      'Grand Casino Escazú with table games & slot machines',
+      'Rooftop bar & restaurant right beside Avenida Escazú',
+      'Easy 15–20 min morning drive to SJO Airport',
+    ],
+    bestTimeToVisit: 'Evening (day before departure)',
+    expectedCost: 'Free entry · gaming & drinks à la carte',
+    suggestedHotels: ['Sheraton San José Hotel, Costa Rica'],
+    tags: ['san jose', 'sjo', 'escazu', 'casino', 'nightlife', 'hotel'],
+  },
+  {
+    id: 'barrio-escalante',
+    name: 'Barrio Escalante',
+    region: 'San José',
+    lat: 9.9356,
+    lng: -84.065,
+    photoQuery: 'Barrio Escalante San Jose Costa Rica',
+    description:
+      'San José’s liveliest walkable foodie district with top restaurants, craft breweries & specialty coffee.',
+    longDescription:
+      'Centered along Paseo Gastronómico La Luz, Barrio Escalante is the culinary heart of San José. Stroll tree-lined blocks filled with acclaimed Costa Rican fusion restaurants, craft beer taprooms, and artisanal dessert cafés for a memorable farewell dinner.',
+    highlights: [
+      'Paseo Gastronómico La Luz — San José’s top dining strip',
+      'Craft breweries, cocktail bars & specialty coffee roasters',
+      'Vibrant evening atmosphere for a farewell dinner',
+    ],
+    bestTimeToVisit: 'Evening dinner (6:00–10:00 PM)',
+    expectedCost: '~$20–$45 / person (dining)',
+    suggestedHotels: ['Hotel Grano de Oro', 'Barrio Escalante Boutique Stay'],
+    tags: ['san jose', 'sjo', 'dining', 'food', 'nightlife', 'evening'],
+  },
+  {
+    id: 'la-sabana-park',
+    name: 'La Sabana Metropolitan Park',
+    region: 'San José',
+    lat: 9.9355,
+    lng: -84.1045,
+    wikiTitle: 'La_Sabana_Metropolitan_Park',
+    photoQuery: 'Parque Metropolitano La Sabana San Jose Costa Rica',
+    description:
+      'San José’s leafy central park, lake & Costa Rican Art Museum right off Route 27 — ideal sunset stroll.',
+    longDescription:
+      'Built on the site of San José’s original international airport, La Sabana is the city’s largest urban green space with shaded walking paths, a peaceful duck pond, the National Stadium, and the historic terminal building housing the Costa Rican Art Museum.',
+    highlights: [
+      'Easy late-afternoon sunset walk right off Route 27',
+      'Scenic central lake, eucalyptus groves & National Stadium',
+      'Great quick stop before dinner in Escazú or Barrio Escalante',
+    ],
+    bestTimeToVisit: 'Late afternoon / sunset',
+    expectedCost: 'Free',
+    suggestedHotels: ['Hilton San José La Sabana'],
+    tags: ['san jose', 'sjo', 'park', 'walking', 'sunset', 'free'],
+  },
 ];
 
 export const DEFAULT_STARTER_STOPS: ItineraryStop[] = [
