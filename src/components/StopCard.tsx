@@ -241,7 +241,7 @@ export function StopCard({
 
       {/* SUMMARY VIEW (default when not editing) */}
       {!isEditing ? (
-        <div className="mt-2.5 ml-6 space-y-1 rounded-xl bg-stone-50/90 px-2.5 py-2 text-[11px] text-stone-600 border border-stone-100">
+        <div className="mt-2.5 space-y-1 rounded-xl border border-stone-100 bg-stone-50/90 px-2.5 py-2 text-[11px] text-stone-600 sm:ml-6">
           {stop.notes && (
             <div
               className={`flex items-start gap-1.5 rounded-lg px-2 py-1 text-[11px] border ${

@@ -87,11 +87,11 @@ export function DestinationDetailModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl"
+        className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Hero Photo Gallery */}
-        <div className="relative h-64 w-full shrink-0 bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-950 sm:h-72">
+        <div className="relative h-52 w-full shrink-0 bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-950 sm:h-72">
           {loadingPhotos ? (
             <div className="flex h-full w-full items-center justify-center text-xs font-medium text-emerald-100/80">
               Loading Costa Rica photos…
@@ -175,7 +175,7 @@ export function DestinationDetailModal({
               </div>
             </div>
             {validPhotos.length > 1 && (
-              <span className="rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-xs">
+              <span className="shrink-0 whitespace-nowrap rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-xs">
                 {safeIdx + 1} / {validPhotos.length}
               </span>
             )}
@@ -210,7 +210,7 @@ export function DestinationDetailModal({
         )}
 
         {/* Scrollable Details Body */}
-        <div className="cr-scroll flex-1 space-y-4 overflow-y-auto p-5">
+        <div className="cr-scroll flex-1 space-y-3.5 overflow-y-auto p-4 sm:space-y-4 sm:p-5">
           {/* Tags */}
           {destination.tags.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
@@ -334,8 +334,8 @@ export function DestinationDetailModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-stone-100 bg-stone-50/80 px-5 py-3">
-          <span className="text-[11px] text-stone-500">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-stone-100 bg-stone-50/80 px-4 py-3 sm:px-5">
+          <span className="hidden text-[11px] text-stone-500 sm:inline">
             Coordinates: {destination.lat.toFixed(4)}, {destination.lng.toFixed(4)}
           </span>
           <div className="flex items-center gap-2">

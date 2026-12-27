@@ -13,6 +13,8 @@ interface CostaRicaMapProps {
   focusedLegIndex: number | null;
   pickingLocation: boolean;
   pickedCoords: { lat: number; lng: number } | null;
+  isVisible?: boolean;
+  mobilePane?: 'list' | 'map';
   onSelectDestinationFromMap: (destinationId: string) => void;
   onViewDestinationDetails: (destinationId: string) => void;
   onAddDestinationToTrip: (destinationId: string) => void;
@@ -41,6 +43,8 @@ export function CostaRicaMap({
   focusedLegIndex,
   pickingLocation,
   pickedCoords,
+  isVisible = true,
+  mobilePane,
   onSelectDestinationFromMap,
   onViewDestinationDetails,
   onAddDestinationToTrip,
@@ -112,6 +116,16 @@ export function CostaRicaMap({
       mapRef.current = null;
     };
   }, []);
+
+  // Recalculate Leaflet viewport when switching into map view on mobile or returning from Overview tab
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !isVisible) return;
+    const timer = setTimeout(() => {
+      map.invalidateSize();
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [isVisible, mobilePane]);
 
   // Update cursor when picking location
   useEffect(() => {
@@ -433,8 +447,8 @@ export function CostaRicaMap({
         </button>
       </div>
 
-      {/* Bottom-left Map Legend */}
-      <div className="absolute bottom-5 left-4 z-[900] rounded-xl border border-stone-200/90 bg-white/95 px-3.5 py-2.5 text-[11px] text-stone-600 shadow-md backdrop-blur">
+      {/* Bottom-left Map Legend (shifted above mobile toggle pill on small screens) */}
+      <div className="absolute bottom-16 left-3 z-[900] rounded-xl border border-stone-200/90 bg-white/95 px-3 py-2 text-[11px] text-stone-600 shadow-md backdrop-blur md:bottom-5 md:left-4 md:px-3.5 md:py-2.5">
         <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-stone-800">
           <Compass className="h-3.5 w-3.5 text-emerald-700" />
           Map Legend

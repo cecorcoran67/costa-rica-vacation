@@ -160,6 +160,9 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<'overview' | 'planner'>(() =>
     initialShared ? 'overview' : 'planner'
   );
+  const [mobilePlannerPane, setMobilePlannerPane] = useState<'list' | 'map'>(
+    'list'
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [hideUnselected, setHideUnselected] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
@@ -759,7 +762,7 @@ export default function App() {
     : -1;
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-stone-100 text-stone-900">
+    <div className="flex h-[100dvh] w-screen flex-col overflow-hidden bg-stone-100 text-stone-900">
       {/* Shared Itinerary Banner */}
       {sharedBanner && (
         <div className="flex flex-wrap items-center justify-between gap-2 bg-emerald-900 px-4 py-2 text-xs text-emerald-50">
@@ -792,31 +795,101 @@ export default function App() {
         </div>
       )}
 
-      {/* Top Header */}
-      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-stone-200 bg-white px-4 py-2.5 shadow-2xs">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-sm">
-            <Palmtree className="h-5 w-5" />
+      {/* Top Header (responsive: stacks view tabs cleanly on mobile) */}
+      <header className="shrink-0 border-b border-stone-200 bg-white px-3 py-2 shadow-2xs sm:px-4 sm:py-2.5">
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-sm sm:h-9 sm:w-9">
+              <Palmtree className="h-4 w-4 sm:h-5 sm:w-5" />
+            </div>
+            <div className="min-w-0">
+              <h1 className="truncate font-display text-sm font-extrabold tracking-tight text-stone-900 sm:text-base">
+                Pura Vida Planner
+              </h1>
+              <p className="hidden text-[11px] text-stone-500 sm:block">
+                Costa Rica Vacation &amp; Route Builder
+              </p>
+            </div>
           </div>
-          <div className="min-w-0">
-            <h1 className="truncate font-display text-base font-extrabold tracking-tight text-stone-900">
-              Pura Vida Planner
-            </h1>
-            <p className="hidden text-[11px] text-stone-500 sm:block">
-              Costa Rica Vacation &amp; Route Builder
-            </p>
+
+          {/* Desktop View Switcher Tabs */}
+          <div className="hidden shrink-0 items-center rounded-xl border border-stone-200 bg-stone-100 p-0.5 sm:inline-flex">
+            <button
+              type="button"
+              onClick={() => setActiveTab('overview')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                activeTab === 'overview'
+                  ? 'bg-white text-emerald-900 shadow-xs'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              Overview
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('planner')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                activeTab === 'planner'
+                  ? 'bg-white text-emerald-900 shadow-xs'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              <MapIcon className="h-3.5 w-3.5" />
+              Planner
+            </button>
+          </div>
+
+          {/* Trip stats pill */}
+          <div className="hidden items-center gap-3 rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 text-xs text-stone-600 lg:flex">
+            <span className="font-semibold text-stone-800">
+              {stops.length} {stops.length === 1 ? 'stop' : 'stops'}
+            </span>
+            {tripTotals.totalMins > 0 && (
+              <span className="inline-flex items-center gap-1 font-medium text-emerald-800">
+                <Clock className="h-3.5 w-3.5" />
+                {formatDuration(tripTotals.totalMins)} travel
+              </span>
+            )}
+            {tripTotals.totalKm > 0 && (
+              <span className="inline-flex items-center gap-1 text-stone-500">
+                <Route className="h-3.5 w-3.5" />
+                {tripTotals.totalKm.toLocaleString()} km total
+              </span>
+            )}
+          </div>
+
+          {/* Header Actions */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setShowManagerModal(true)}
+              title="Save / Load Destinations"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-stone-300 hover:bg-stone-50 sm:px-3"
+            >
+              <FolderOpen className="h-3.5 w-3.5 text-amber-700" />
+              <span className="hidden sm:inline">Save / Load</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowShareModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-800 sm:px-3.5"
+            >
+              <Share2 className="h-3.5 w-3.5" />
+              Share
+            </button>
           </div>
         </div>
 
-        {/* View Switcher Tabs: Overview | Planner */}
-        <div className="inline-flex shrink-0 items-center rounded-xl border border-stone-200 bg-stone-100 p-0.5">
+        {/* Mobile View Switcher Tabs (full-width thumb-friendly bar) */}
+        <div className="mt-2 grid grid-cols-2 gap-1 rounded-xl border border-stone-200 bg-stone-100 p-0.5 sm:hidden">
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition ${
               activeTab === 'overview'
                 ? 'bg-white text-emerald-900 shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                : 'text-stone-600'
             }`}
           >
             <LayoutGrid className="h-3.5 w-3.5" />
@@ -825,53 +898,14 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab('planner')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition ${
               activeTab === 'planner'
                 ? 'bg-white text-emerald-900 shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                : 'text-stone-600'
             }`}
           >
             <MapIcon className="h-3.5 w-3.5" />
-            Planner
-          </button>
-        </div>
-
-        {/* Trip stats pill */}
-        <div className="hidden items-center gap-3 rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 text-xs text-stone-600 lg:flex">
-          <span className="font-semibold text-stone-800">
-            {stops.length} {stops.length === 1 ? 'stop' : 'stops'}
-          </span>
-          {tripTotals.totalMins > 0 && (
-            <span className="inline-flex items-center gap-1 text-emerald-800 font-medium">
-              <Clock className="h-3.5 w-3.5" />
-              {formatDuration(tripTotals.totalMins)} travel
-            </span>
-          )}
-          {tripTotals.totalKm > 0 && (
-            <span className="inline-flex items-center gap-1 text-stone-500">
-              <Route className="h-3.5 w-3.5" />
-              {tripTotals.totalKm.toLocaleString()} km total
-            </span>
-          )}
-        </div>
-
-        {/* Header Actions */}
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowManagerModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-50 hover:border-stone-300"
-          >
-            <FolderOpen className="h-3.5 w-3.5 text-amber-700" />
-            <span className="hidden sm:inline">Save / Load</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowShareModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-800"
-          >
-            <Share2 className="h-3.5 w-3.5" />
-            Share
+            Planner &amp; Map
           </button>
         </div>
       </header>
@@ -887,14 +921,21 @@ export default function App() {
             getDriveFromNearestBase={getDriveFromNearestBase}
             onViewDetails={(id) => setDetailDestinationId(id)}
             onAddToTrip={(id) => handleAddToTrip(id)}
-            onSwitchToPlanner={() => setActiveTab('planner')}
+            onSwitchToPlanner={() => {
+              setActiveTab('planner');
+              setMobilePlannerPane('map');
+            }}
             onOpenShare={() => setShowShareModal(true)}
           />
         </div>
       ) : (
-      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        {/* LEFT PANEL */}
-        <aside className="flex h-[52vh] w-full shrink-0 flex-col border-b border-stone-200 bg-stone-50/90 md:h-full md:w-[440px] md:border-r md:border-b-0 lg:w-[480px]">
+      <div className="relative flex min-h-0 flex-1 flex-col md:flex-row">
+        {/* LEFT PANEL (full height on mobile when 'list' pane is active; side panel on md+) */}
+        <aside
+          className={`${
+            mobilePlannerPane === 'list' ? 'flex' : 'hidden'
+          } min-h-0 flex-1 w-full flex-col bg-stone-50/90 md:flex md:h-full md:w-[440px] md:flex-none md:shrink-0 md:border-r md:border-stone-200 lg:w-[480px]`}
+        >
           {/* Search + Filter + Add Destination Controls */}
           <div className="shrink-0 space-y-2.5 border-b border-stone-200/80 bg-white p-3.5">
             <div className="relative">
@@ -952,7 +993,7 @@ export default function App() {
           {/* Scrollable List: Selected at top, Available below */}
           <div
             ref={sidebarScrollRef}
-            className="cr-scroll flex-1 overflow-y-auto p-3.5"
+            className="cr-scroll flex-1 overflow-y-auto p-3 pb-20 sm:p-3.5 md:pb-4"
           >
             {showAddForm && (
               <AddDestinationPanel
@@ -1269,7 +1310,7 @@ export default function App() {
 
                           {/* Full-width single row: drive time + expected cost (truncates if needed, full text on hover) */}
                           {(driveFromBase || dest.expectedCost) && (
-                            <div className="ml-6 flex min-w-0 items-center gap-1.5">
+                            <div className="flex min-w-0 items-center gap-1.5 sm:ml-6">
                               {driveFromBase && (
                                 <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-200/70 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold whitespace-nowrap text-emerald-800">
                                   <Clock className="h-2.5 w-2.5 text-emerald-700" />
@@ -1299,7 +1340,7 @@ export default function App() {
                           )}
 
                           {dest.description && (
-                            <p className="ml-6 line-clamp-1 text-[11px] text-stone-500">
+                            <p className="line-clamp-1 text-[11px] text-stone-500 sm:ml-6">
                               {dest.description}
                             </p>
                           )}
@@ -1313,8 +1354,12 @@ export default function App() {
           </div>
         </aside>
 
-        {/* RIGHT PANEL: INTERACTIVE MAP */}
-        <main className="relative min-h-0 flex-1">
+        {/* RIGHT PANEL: INTERACTIVE MAP (full height on mobile when 'map' pane is active; right panel on md+) */}
+        <main
+          className={`${
+            mobilePlannerPane === 'map' ? 'block' : 'hidden'
+          } relative min-h-0 flex-1 md:block`}
+        >
           <CostaRicaMap
             destinations={destinations}
             stops={stops}
@@ -1324,6 +1369,8 @@ export default function App() {
             focusedLegIndex={focusedLegIndex}
             pickingLocation={pickingLocation}
             pickedCoords={pickedCoords}
+            isVisible={activeTab === 'planner'}
+            mobilePane={mobilePlannerPane}
             onSelectDestinationFromMap={(id) => {
               setFocusedDestinationId(id);
               setFocusedLegIndex(null);
@@ -1341,6 +1388,36 @@ export default function App() {
             }}
           />
         </main>
+
+        {/* Mobile Floating List / Map Toggle Pill (hidden on md+ desktop split-screen) */}
+        <div className="pointer-events-none fixed right-0 bottom-4 left-0 z-[1100] flex justify-center md:hidden">
+          <div className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white/95 p-1 shadow-xl backdrop-blur">
+            <button
+              type="button"
+              onClick={() => setMobilePlannerPane('list')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+                mobilePlannerPane === 'list'
+                  ? 'bg-emerald-700 text-white shadow-xs'
+                  : 'text-stone-700'
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              List ({stops.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobilePlannerPane('map')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+                mobilePlannerPane === 'map'
+                  ? 'bg-emerald-700 text-white shadow-xs'
+                  : 'text-stone-700'
+              }`}
+            >
+              <MapIcon className="h-3.5 w-3.5" />
+              Map
+            </button>
+          </div>
+        </div>
       </div>
       )}
 

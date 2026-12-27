@@ -144,9 +144,9 @@ export function OverviewView({
 
   return (
     <div className="cr-scroll h-full w-full overflow-y-auto bg-stone-50">
-      <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6">
+      <div className="mx-auto max-w-5xl space-y-5 px-3 py-4 pb-10 sm:space-y-6 sm:px-6 sm:py-6">
         {/* Hero Banner */}
-        <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-950 p-6 text-white shadow-lg">
+        <section className="overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-950 p-4 text-white shadow-lg sm:rounded-3xl sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-emerald-100 backdrop-blur-xs">
@@ -163,19 +163,19 @@ export function OverviewView({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
               <button
                 type="button"
                 onClick={onSwitchToPlanner}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-emerald-950 shadow-sm transition hover:bg-emerald-50"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-emerald-950 shadow-sm transition hover:bg-emerald-50 sm:px-4"
               >
                 <MapIcon className="h-3.5 w-3.5" />
-                Open Interactive Map
+                Open Map
               </button>
               <button
                 type="button"
                 onClick={onOpenShare}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-xs transition hover:bg-white/20"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-semibold text-white backdrop-blur-xs transition hover:bg-white/20 sm:px-3.5"
               >
                 Share Link
               </button>
@@ -194,7 +194,7 @@ export function OverviewView({
                     <div className="text-[10px] font-bold tracking-wide text-emerald-200 uppercase">
                       Outbound · Sat, Apr 3
                     </div>
-                    <div className="truncate font-semibold text-white">
+                    <div className="leading-snug font-semibold text-white">
                       {outboundFlightNote}
                     </div>
                   </div>
@@ -209,7 +209,7 @@ export function OverviewView({
                     <div className="text-[10px] font-bold tracking-wide text-emerald-200 uppercase">
                       Return · Sat, Apr 10
                     </div>
-                    <div className="truncate font-semibold text-white">
+                    <div className="leading-snug font-semibold text-white">
                       {returnFlightNote}
                     </div>
                   </div>
