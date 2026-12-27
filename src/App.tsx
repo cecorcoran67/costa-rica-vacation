@@ -8,6 +8,8 @@ import {
   FolderOpen,
   GripVertical,
   Info,
+  LayoutGrid,
+  Map as MapIcon,
   MapPin,
   Palmtree,
   Plane,
@@ -53,6 +55,7 @@ import { ShareModal } from './components/ShareModal';
 import { DestinationsManagerModal } from './components/DestinationsManagerModal';
 import { DestinationDetailModal } from './components/DestinationDetailModal';
 import { DestinationThumb } from './components/DestinationThumb';
+import { OverviewView } from './components/OverviewView';
 
 type DragPayload =
   | { type: 'stop'; fromIndex: number; label: string }
@@ -154,6 +157,9 @@ export default function App() {
     return saved ? ensureAirportBookends(saved) : DEFAULT_STARTER_STOPS;
   });
 
+  const [activeTab, setActiveTab] = useState<'overview' | 'planner'>(() =>
+    initialShared ? 'overview' : 'planner'
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [hideUnselected, setHideUnselected] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
@@ -802,6 +808,34 @@ export default function App() {
           </div>
         </div>
 
+        {/* View Switcher Tabs: Overview | Planner */}
+        <div className="inline-flex shrink-0 items-center rounded-xl border border-stone-200 bg-stone-100 p-0.5">
+          <button
+            type="button"
+            onClick={() => setActiveTab('overview')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              activeTab === 'overview'
+                ? 'bg-white text-emerald-900 shadow-xs'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <LayoutGrid className="h-3.5 w-3.5" />
+            Overview
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('planner')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              activeTab === 'planner'
+                ? 'bg-white text-emerald-900 shadow-xs'
+                : 'text-stone-600 hover:text-stone-900'
+            }`}
+          >
+            <MapIcon className="h-3.5 w-3.5" />
+            Planner
+          </button>
+        </div>
+
         {/* Trip stats pill */}
         <div className="hidden items-center gap-3 rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 text-xs text-stone-600 lg:flex">
           <span className="font-semibold text-stone-800">
@@ -842,7 +876,22 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Split View: Left Side Panel + Right Interactive Map */}
+      {/* Main Content: Overview Tab OR Split-Screen Planner Tab */}
+      {activeTab === 'overview' ? (
+        <div className="min-h-0 flex-1 overflow-hidden">
+          <OverviewView
+            tripTitle={tripTitle}
+            stops={stops}
+            destinations={destinations}
+            legEstimates={legEstimates}
+            getDriveFromNearestBase={getDriveFromNearestBase}
+            onViewDetails={(id) => setDetailDestinationId(id)}
+            onAddToTrip={(id) => handleAddToTrip(id)}
+            onSwitchToPlanner={() => setActiveTab('planner')}
+            onOpenShare={() => setShowShareModal(true)}
+          />
+        </div>
+      ) : (
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         {/* LEFT PANEL */}
         <aside className="flex h-[52vh] w-full shrink-0 flex-col border-b border-stone-200 bg-stone-50/90 md:h-full md:w-[440px] md:border-r md:border-b-0 lg:w-[480px]">
@@ -1293,6 +1342,7 @@ export default function App() {
           />
         </main>
       </div>
+      )}
 
       {/* Floating Drag Ghost */}
       {activeDrag && (
