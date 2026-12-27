@@ -1164,20 +1164,9 @@ export default function App() {
                                     </span>
                                   )}
                                 </div>
-                                <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-stone-500">
-                                  <span className="inline-flex items-center gap-1">
-                                    <MapPin className="h-3 w-3 shrink-0 text-stone-400" />
-                                    <span>{dest.region}</span>
-                                  </span>
-                                  {driveFromBase && (
-                                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200/70">
-                                      <Clock className="h-2.5 w-2.5 text-emerald-700" />
-                                      {formatDuration(
-                                        driveFromBase.durationMinutes
-                                      )}{' '}
-                                      from {driveFromBase.shortLabel}
-                                    </span>
-                                  )}
+                                <div className="mt-0.5 flex items-center gap-1 text-[11px] text-stone-500">
+                                  <MapPin className="h-3 w-3 shrink-0 text-stone-400" />
+                                  <span className="truncate">{dest.region}</span>
                                 </div>
                               </div>
                             </div>
@@ -1215,21 +1204,34 @@ export default function App() {
                             </div>
                           </div>
 
-                          {/* Full-width single-line expected cost (truncates if needed, full text on hover) */}
-                          {dest.expectedCost && (
-                            <div className="group/cost relative ml-6 max-w-[calc(100%-1.5rem)]">
-                              <span
-                                title={dest.expectedCost}
-                                className="inline-flex max-w-full items-center gap-1 rounded-md border border-amber-200/70 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900"
-                              >
-                                <DollarSign className="h-2.5 w-2.5 shrink-0 text-amber-700" />
-                                <span className="truncate">
-                                  {dest.expectedCost}
+                          {/* Full-width single row: drive time + expected cost (truncates if needed, full text on hover) */}
+                          {(driveFromBase || dest.expectedCost) && (
+                            <div className="ml-6 flex min-w-0 items-center gap-1.5">
+                              {driveFromBase && (
+                                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-200/70 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold whitespace-nowrap text-emerald-800">
+                                  <Clock className="h-2.5 w-2.5 text-emerald-700" />
+                                  {formatDuration(
+                                    driveFromBase.durationMinutes
+                                  )}{' '}
+                                  from {driveFromBase.shortLabel}
                                 </span>
-                              </span>
-                              <div className="pointer-events-none absolute bottom-full left-0 z-30 mb-1 hidden max-w-xs rounded-lg bg-stone-900 px-2.5 py-1.5 text-[11px] font-medium text-white shadow-lg group-hover/cost:block">
-                                {dest.expectedCost}
-                              </div>
+                              )}
+                              {dest.expectedCost && (
+                                <div className="group/cost relative min-w-0 flex-1">
+                                  <span
+                                    title={dest.expectedCost}
+                                    className="inline-flex max-w-full items-center gap-1 rounded-md border border-amber-200/70 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900"
+                                  >
+                                    <DollarSign className="h-2.5 w-2.5 shrink-0 text-amber-700" />
+                                    <span className="truncate">
+                                      {dest.expectedCost}
+                                    </span>
+                                  </span>
+                                  <div className="pointer-events-none absolute bottom-full left-0 z-30 mb-1 hidden max-w-xs rounded-lg bg-stone-900 px-2.5 py-1.5 text-[11px] font-medium text-white shadow-lg group-hover/cost:block">
+                                    {dest.expectedCost}
+                                  </div>
+                                </div>
+                              )}
                             </div>
                           )}
 
