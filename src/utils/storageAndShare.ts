@@ -8,7 +8,7 @@ import type {
 } from '../types';
 import { formatDuration, formatNiceDateTime } from './travel';
 
-const DESTINATIONS_KEY = 'cr_planner_destinations_v4';
+const DESTINATIONS_KEY = 'cr_planner_destinations_v5';
 const STOPS_KEY = 'cr_planner_stops_v8';
 const TRIP_TITLE_KEY = 'cr_planner_trip_title_v1';
 

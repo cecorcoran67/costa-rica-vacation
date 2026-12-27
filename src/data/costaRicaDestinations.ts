@@ -382,46 +382,6 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     suggestedHotels: ['Day stop from La Fortuna'],
     tags: ['la fortuna', 'coffee', 'chocolate', 'cacao', 'culture', 'food'],
   },
-  {
-    id: 'rio-celeste-tenorio',
-    name: 'Río Celeste / Tenorio Volcano National Park',
-    region: 'Tenorio Highlands',
-    lat: 10.7031,
-    lng: -84.9912,
-    wikiTitle: 'Celeste_River',
-    description:
-      'Famous electric-turquoise waterfall and river in Tenorio Volcano National Park (~1h 30m each way).',
-    longDescription:
-      'Home to Costa Rica’s surreal sky-blue Río Celeste Waterfall, colored by a natural optical mineral reaction where two volcanic rivers meet at El Teñidero. Best as a dedicated half-day or full-day trip from La Fortuna.',
-    highlights: [
-      'Electric-blue Río Celeste Waterfall & Laguna Azul',
-      'El Teñidero — where two clear rivers turn turquoise',
-      'Rainforest hike (~5.5 km round trip; reserve SINAC entry)',
-    ],
-    bestTimeToVisit: 'Dry morning (heavy rain can temporarily muddy the blue color)',
-    suggestedHotels: ['Day trip from La Fortuna'],
-    tags: ['la fortuna', 'waterfall', 'hiking', 'national park', 'day trip'],
-  },
-  {
-    id: 'cano-negro-wildlife-refuge',
-    name: 'Caño Negro Wildlife Refuge',
-    region: 'Northern Wetlands',
-    lat: 10.8926,
-    lng: -84.7875,
-    wikiTitle: 'Caño_Negro_Wildlife_Refuge',
-    description:
-      'Calm river boat safari for caimans, monkeys, and migratory birds (~1h 30m each way).',
-    longDescription:
-      'One of Central America’s richest wetland sanctuaries near the Nicaraguan border. Glide quietly along the Río Frío on a covered boat safari spotting caimans, Jesus Christ lizards, spider and howler monkeys, and rare waterbirds.',
-    highlights: [
-      'Relaxing covered boat safari along the Río Frío',
-      'Abundant caimans, monkeys, sloths & wading birds',
-      'Great full-day wildlife excursion from La Fortuna',
-    ],
-    bestTimeToVisit: 'Full-day guided boat tour from La Fortuna',
-    suggestedHotels: ['Day trip from La Fortuna'],
-    tags: ['la fortuna', 'wildlife', 'boat safari', 'birds', 'day trip'],
-  },
 ];
 
 export const DEFAULT_STARTER_STOPS: ItineraryStop[] = [
