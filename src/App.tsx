@@ -1178,9 +1178,11 @@ export default function App() {
                                   </span>
                                 )}
                                 {dest.expectedCost && (
-                                  <span className="inline-flex items-center gap-0.5 rounded-md bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900 border border-amber-200/70">
-                                    <DollarSign className="h-2.5 w-2.5 text-amber-700" />
-                                    {dest.expectedCost}
+                                  <span className="inline-flex max-w-full items-start gap-0.5 rounded-md border border-amber-200/70 bg-amber-50 px-1.5 py-0.5 text-[10px] leading-snug font-semibold whitespace-normal text-amber-900">
+                                    <DollarSign className="mt-0.5 h-2.5 w-2.5 shrink-0 text-amber-700" />
+                                    <span className="break-words">
+                                      {dest.expectedCost}
+                                    </span>
                                   </span>
                                 )}
                               </div>
