@@ -1121,7 +1121,7 @@ export default function App() {
                             setFocusedDestinationId(dest.id);
                             setFocusedLegIndex(null);
                           }}
-                          className={`group flex items-start justify-between gap-2.5 rounded-xl border bg-white p-2.5 transition cursor-pointer select-none ${
+                          className={`group flex flex-col gap-1.5 rounded-xl border bg-white p-2.5 transition cursor-pointer select-none ${
                             isDraggingThis ? 'opacity-45' : ''
                           } ${
                             isFocused
@@ -1129,102 +1129,115 @@ export default function App() {
                               : 'border-stone-200/80 hover:border-stone-300 hover:shadow-2xs'
                           }`}
                         >
-                          <div className="flex items-start gap-2 min-w-0 flex-1">
-                            <div
-                              title="Drag into Selected Itinerary"
-                              className="mt-2.5 shrink-0 text-stone-300 cursor-grab active:cursor-grabbing group-hover:text-stone-500"
-                            >
-                              <GripVertical className="h-4 w-4" />
-                            </div>
-
-                            <DestinationThumb
-                              destination={dest}
-                              size="sm"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setDetailDestinationId(dest.id);
-                              }}
-                            />
-
-                            <div className="min-w-0 flex-1">
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <h3 className="truncate font-display text-xs font-bold text-stone-900">
-                                  {dest.name}
-                                </h3>
-                                {dest.airportCode && (
-                                  <span className="inline-flex items-center gap-0.5 rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-600">
-                                    <Plane className="h-2.5 w-2.5" />
-                                    {dest.airportCode}
-                                  </span>
-                                )}
-                                {dest.isCustom && (
-                                  <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">
-                                    Custom
-                                  </span>
-                                )}
+                          <div className="flex items-start justify-between gap-2.5">
+                            <div className="flex items-start gap-2 min-w-0 flex-1">
+                              <div
+                                title="Drag into Selected Itinerary"
+                                className="mt-2.5 shrink-0 text-stone-300 cursor-grab active:cursor-grabbing group-hover:text-stone-500"
+                              >
+                                <GripVertical className="h-4 w-4" />
                               </div>
-                              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-stone-500">
-                                <span className="inline-flex items-center gap-1">
-                                  <MapPin className="h-3 w-3 shrink-0 text-stone-400" />
-                                  <span>{dest.region}</span>
-                                </span>
-                                {driveFromBase && (
-                                  <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200/70">
-                                    <Clock className="h-2.5 w-2.5 text-emerald-700" />
-                                    {formatDuration(
-                                      driveFromBase.durationMinutes
-                                    )}{' '}
-                                    from {driveFromBase.shortLabel}
-                                  </span>
-                                )}
-                                {dest.expectedCost && (
-                                  <span className="inline-flex max-w-full items-start gap-0.5 rounded-md border border-amber-200/70 bg-amber-50 px-1.5 py-0.5 text-[10px] leading-snug font-semibold whitespace-normal text-amber-900">
-                                    <DollarSign className="mt-0.5 h-2.5 w-2.5 shrink-0 text-amber-700" />
-                                    <span className="break-words">
-                                      {dest.expectedCost}
+
+                              <DestinationThumb
+                                destination={dest}
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setDetailDestinationId(dest.id);
+                                }}
+                              />
+
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <h3 className="truncate font-display text-xs font-bold text-stone-900">
+                                    {dest.name}
+                                  </h3>
+                                  {dest.airportCode && (
+                                    <span className="inline-flex items-center gap-0.5 rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-600">
+                                      <Plane className="h-2.5 w-2.5" />
+                                      {dest.airportCode}
                                     </span>
+                                  )}
+                                  {dest.isCustom && (
+                                    <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">
+                                      Custom
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-stone-500">
+                                  <span className="inline-flex items-center gap-1">
+                                    <MapPin className="h-3 w-3 shrink-0 text-stone-400" />
+                                    <span>{dest.region}</span>
                                   </span>
-                                )}
+                                  {driveFromBase && (
+                                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200/70">
+                                      <Clock className="h-2.5 w-2.5 text-emerald-700" />
+                                      {formatDuration(
+                                        driveFromBase.durationMinutes
+                                      )}{' '}
+                                      from {driveFromBase.shortLabel}
+                                    </span>
+                                  )}
+                                </div>
                               </div>
-                              {dest.description && (
-                                <p className="mt-1 line-clamp-1 text-[11px] text-stone-500">
-                                  {dest.description}
-                                </p>
-                              )}
+                            </div>
+
+                            <div
+                              className="flex shrink-0 items-center gap-1"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <button
+                                type="button"
+                                onClick={() => setDetailDestinationId(dest.id)}
+                                title="View photos & details"
+                                className="rounded-lg p-1.5 text-stone-400 transition hover:bg-emerald-50 hover:text-emerald-700"
+                              >
+                                <Info className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleAddToTrip(dest.id)}
+                                className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-1.5 text-[11px] font-semibold text-emerald-800 border border-emerald-200/80 transition hover:bg-emerald-700 hover:text-white"
+                              >
+                                <Plus className="h-3 w-3" />
+                                Add
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleDeletePossibleDestination(dest.id)
+                                }
+                                title="Remove from possible destinations"
+                                className="rounded-lg p-1.5 text-stone-400 transition hover:bg-red-50 hover:text-red-600"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
                             </div>
                           </div>
 
-                          <div
-                            className="flex shrink-0 items-center gap-1"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <button
-                              type="button"
-                              onClick={() => setDetailDestinationId(dest.id)}
-                              title="View photos & details"
-                              className="rounded-lg p-1.5 text-stone-400 transition hover:bg-emerald-50 hover:text-emerald-700"
-                            >
-                              <Info className="h-3.5 w-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleAddToTrip(dest.id)}
-                              className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-1.5 text-[11px] font-semibold text-emerald-800 border border-emerald-200/80 transition hover:bg-emerald-700 hover:text-white"
-                            >
-                              <Plus className="h-3 w-3" />
-                              Add
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleDeletePossibleDestination(dest.id)
-                              }
-                              title="Remove from possible destinations"
-                              className="rounded-lg p-1.5 text-stone-400 transition hover:bg-red-50 hover:text-red-600"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
+                          {/* Full-width single-line expected cost (truncates if needed, full text on hover) */}
+                          {dest.expectedCost && (
+                            <div className="group/cost relative ml-6 max-w-[calc(100%-1.5rem)]">
+                              <span
+                                title={dest.expectedCost}
+                                className="inline-flex max-w-full items-center gap-1 rounded-md border border-amber-200/70 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900"
+                              >
+                                <DollarSign className="h-2.5 w-2.5 shrink-0 text-amber-700" />
+                                <span className="truncate">
+                                  {dest.expectedCost}
+                                </span>
+                              </span>
+                              <div className="pointer-events-none absolute bottom-full left-0 z-30 mb-1 hidden max-w-xs rounded-lg bg-stone-900 px-2.5 py-1.5 text-[11px] font-medium text-white shadow-lg group-hover/cost:block">
+                                {dest.expectedCost}
+                              </div>
+                            </div>
+                          )}
+
+                          {dest.description && (
+                            <p className="ml-6 line-clamp-1 text-[11px] text-stone-500">
+                              {dest.description}
+                            </p>
+                          )}
                         </div>
                       );
                     })}

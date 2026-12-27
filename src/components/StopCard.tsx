@@ -183,12 +183,6 @@ export function StopCard({
                   {nights} {nights === 1 ? 'night' : 'nights'}
                 </span>
               )}
-              {destination.expectedCost && (
-                <span className="inline-flex max-w-full items-start gap-0.5 rounded-md border border-amber-200/70 bg-amber-50 px-1.5 py-0.5 text-[10px] leading-snug font-semibold whitespace-normal text-amber-900">
-                  <DollarSign className="mt-0.5 h-2.5 w-2.5 shrink-0 text-amber-700" />
-                  <span className="break-words">{destination.expectedCost}</span>
-                </span>
-              )}
             </div>
             <div className="mt-0.5 flex items-center gap-1 text-[11px] text-stone-500">
               <MapPin className="h-3 w-3 shrink-0 text-stone-400" />
@@ -262,6 +256,20 @@ export function StopCard({
                 <Info className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
               )}
               <span className="leading-snug">{stop.notes}</span>
+            </div>
+          )}
+          {destination.expectedCost && (
+            <div className="group/cost relative max-w-full">
+              <span
+                title={destination.expectedCost}
+                className="inline-flex max-w-full items-center gap-1 rounded-md border border-amber-200/70 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-900"
+              >
+                <DollarSign className="h-2.5 w-2.5 shrink-0 text-amber-700" />
+                <span className="truncate">{destination.expectedCost}</span>
+              </span>
+              <div className="pointer-events-none absolute bottom-full left-0 z-30 mb-1 hidden max-w-xs rounded-lg bg-stone-900 px-2.5 py-1.5 text-[11px] font-medium text-white shadow-lg group-hover/cost:block">
+                {destination.expectedCost}
+              </div>
             </div>
           )}
           <div className="flex items-center justify-between gap-2">
