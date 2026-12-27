@@ -5,6 +5,7 @@ import {
   Building2,
   Calendar,
   Check,
+  DollarSign,
   GripVertical,
   Info,
   Link2,
@@ -180,6 +181,12 @@ export function StopCard({
               {nights !== null && (
                 <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
                   {nights} {nights === 1 ? 'night' : 'nights'}
+                </span>
+              )}
+              {destination.expectedCost && (
+                <span className="inline-flex max-w-full items-start gap-0.5 rounded-md border border-amber-200/70 bg-amber-50 px-1.5 py-0.5 text-[10px] leading-snug font-semibold whitespace-normal text-amber-900">
+                  <DollarSign className="mt-0.5 h-2.5 w-2.5 shrink-0 text-amber-700" />
+                  <span className="break-words">{destination.expectedCost}</span>
                 </span>
               )}
             </div>
