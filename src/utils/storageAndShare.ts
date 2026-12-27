@@ -8,7 +8,7 @@ import type {
 } from '../types';
 import { formatDuration, formatNiceDateTime } from './travel';
 
-const DESTINATIONS_KEY = 'cr_planner_destinations_v5';
+const DESTINATIONS_KEY = 'cr_planner_destinations_v6';
 const STOPS_KEY = 'cr_planner_stops_v8';
 const TRIP_TITLE_KEY = 'cr_planner_trip_title_v1';
 
@@ -143,6 +143,7 @@ export function parseDestinationsJson(rawText: string): Destination[] {
       bestTimeToVisit:
         typeof d.bestTimeToVisit === 'string' ? d.bestTimeToVisit : undefined,
       wikiTitle: typeof d.wikiTitle === 'string' ? d.wikiTitle : undefined,
+      photoQuery: typeof d.photoQuery === 'string' ? d.photoQuery : undefined,
       photos: Array.isArray(d.photos)
         ? d.photos.filter((p): p is string => typeof p === 'string')
         : undefined,

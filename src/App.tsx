@@ -87,6 +87,7 @@ function hydrateSavedDestinations(saved: Destination[]): Destination[] {
         ...def,
         ...d,
         wikiTitle: d.wikiTitle ?? def.wikiTitle,
+        photoQuery: d.photoQuery ?? def.photoQuery,
         longDescription: d.longDescription ?? def.longDescription,
         highlights: d.highlights?.length ? d.highlights : def.highlights,
         bestTimeToVisit: d.bestTimeToVisit ?? def.bestTimeToVisit,

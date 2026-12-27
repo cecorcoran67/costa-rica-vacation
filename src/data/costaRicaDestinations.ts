@@ -9,6 +9,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lng: -84.2088,
     airportCode: 'SJO',
     wikiTitle: 'San_José,_Costa_Rica',
+    photoQuery: 'Juan Santamaria International Airport San Jose Costa Rica',
     description:
       'Juan Santamaría International Airport (SJO) — April 3 arrival and April 10 departure hub.',
     longDescription:
@@ -34,6 +35,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lng: -84.6427,
     airportCode: 'FON',
     wikiTitle: 'Arenal_Volcano',
+    photoQuery: 'Arenal Volcano La Fortuna Costa Rica',
     description:
       '3 nights (Apr 3–6): Arenal Volcano views, hot springs, hanging bridges, waterfall, coffee/cacao & wildlife.',
     longDescription:
@@ -60,6 +62,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 9.6961,
     lng: -84.6606,
     wikiTitle: 'Garabito',
+    photoQuery: 'Playa Blanca Punta Leona Costa Rica',
     description:
       '4 nights (Apr 6–10): Central Pacific white-sand cove, Costa Cat Tortuga Island catamaran & relaxing beach days.',
     longDescription:
@@ -87,6 +90,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 9.7725,
     lng: -84.8927,
     wikiTitle: 'Tortuga_Island_(Costa_Rica)',
+    photoQuery: 'Isla Tortuga Costa Rica',
     description:
       'Thu, Apr 8 add-on: Full-day Costa Cat Cruises catamaran from Safe Harbor Marina, Los Sueños (7:15 AM check-in – 3:45 PM return).',
     longDescription:
@@ -109,6 +113,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4631,
     lng: -84.7289,
     wikiTitle: 'Arenal_Volcano_National_Park',
+    photoQuery: 'Arenal Volcano National Park lava trail',
     description:
       'Best close-up views of the Arenal Volcano cone and 1968 lava fields (~20 min from town).',
     longDescription:
@@ -129,6 +134,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4876,
     lng: -84.7562,
     wikiTitle: 'Arenal_Volcano',
+    photoQuery: 'Arenal hanging bridges Costa Rica',
     description:
       '2-mile rainforest loop with 16 bridges (6 suspended high in the canopy) and rich wildlife (~25 min).',
     longDescription:
@@ -149,6 +155,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4407,
     lng: -84.6699,
     wikiTitle: 'La_Fortuna_Waterfall',
+    photoQuery: 'La Fortuna Waterfall Costa Rica',
     description:
       '70-meter jungle waterfall with a ~500-step staircase down to a swimmable emerald pool (~10 min).',
     longDescription:
@@ -169,6 +176,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4488,
     lng: -84.7165,
     wikiTitle: 'Arenal_Volcano_National_Park',
+    photoQuery: 'Arenal rainforest trail Costa Rica',
     description:
       'Quieter alternative to the national park with primary rainforest trails and volcano viewpoints (~20 min).',
     longDescription:
@@ -189,6 +197,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4744,
     lng: -84.6489,
     wikiTitle: 'Brown-throated_sloth',
+    photoQuery: 'sloth Costa Rica',
     description:
       'Easy, flat trail right near town — one of the most reliable spots for sloths and toucans (~5 min).',
     longDescription:
@@ -209,6 +218,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.491,
     lng: -84.7235,
     wikiTitle: 'Tabacón_River',
+    photoQuery: 'Tabacon hot springs Costa Rica',
     description:
       'Naturally heated volcanic thermal river flowing through lush tropical gardens (~15 min).',
     longDescription:
@@ -229,6 +239,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4754,
     lng: -84.6822,
     wikiTitle: 'La_Fortuna,_Costa_Rica',
+    photoQuery: 'hot springs Arenal Costa Rica',
     description:
       'Intimate, family-run geothermal pools with capped visitor capacity (~10 min).',
     longDescription:
@@ -249,6 +260,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4757,
     lng: -84.6897,
     wikiTitle: 'La_Fortuna,_Costa_Rica',
+    photoQuery: 'Baldi hot springs Arenal',
     description:
       'Large, lively hot springs complex with 25 thermal pools and waterslides (~10 min).',
     longDescription:
@@ -269,6 +281,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4902,
     lng: -84.7219,
     wikiTitle: 'Tabacón_River',
+    photoQuery: 'Tabacon river Costa Rica',
     description:
       'Public natural hot-water river right beside Tabacón — authentic local spot (~15 min).',
     longDescription:
@@ -289,6 +302,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4986,
     lng: -84.8204,
     wikiTitle: 'Lake_Arenal',
+    photoQuery: 'Lake Arenal Costa Rica',
     description:
       'Kayaking, stand-up paddleboarding, or sunset boat tours with volcano views (~25 min).',
     longDescription:
@@ -309,6 +323,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4461,
     lng: -84.7573,
     wikiTitle: 'Lake_Arenal',
+    photoQuery: 'zip line canopy Costa Rica',
     description:
       'High-altitude zip-lining, aerial tram, and hanging bridges overlooking Lake Arenal (~30 min).',
     longDescription:
@@ -329,6 +344,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.355,
     lng: -84.513,
     wikiTitle: 'La_Fortuna,_Costa_Rica',
+    photoQuery: 'rafting river Costa Rica',
     description:
       'Fun Class II–III whitewater rafting through rainforest rapids (~45 min).',
     longDescription:
@@ -349,6 +365,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4692,
     lng: -84.6458,
     wikiTitle: 'La_Fortuna_Waterfall',
+    photoQuery: 'canyoning waterfall Costa Rica',
     description:
       'Waterfall rappelling, cliff jumps, and jungle canyon adventure (~15–30 min).',
     longDescription:
@@ -369,6 +386,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4618,
     lng: -84.665,
     wikiTitle: 'Coffee_production_in_Costa_Rica',
+    photoQuery: 'coffee plantation Costa Rica',
     description:
       'Hands-on Costa Rican coffee, cacao, and sugarcane tasting tour (~10 min).',
     longDescription:

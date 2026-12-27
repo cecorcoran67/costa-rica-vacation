@@ -11,6 +11,7 @@ export interface Destination {
   highlights?: string[];
   bestTimeToVisit?: string;
   wikiTitle?: string;
+  photoQuery?: string;
   photos?: string[];
   airportCode?: string;
   suggestedHotels: string[];
