@@ -10,6 +10,7 @@ export interface Destination {
   longDescription?: string;
   highlights?: string[];
   bestTimeToVisit?: string;
+  expectedCost?: string;
   wikiTitle?: string;
   photoQuery?: string;
   photos?: string[];

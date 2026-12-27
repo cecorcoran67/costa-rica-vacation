@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  DollarSign,
   ImageOff,
   MapPin,
   Pencil,
@@ -224,16 +225,28 @@ export function DestinationDetailModal({
             </div>
           )}
 
-          {/* Drive time from nearest itinerary base */}
-          {driveFromBase && (
-            <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5 py-2 text-xs font-medium text-emerald-900">
-              <Clock className="h-4 w-4 shrink-0 text-emerald-700" />
-              <span>
-                <strong>
-                  ~{formatDuration(driveFromBase.durationMinutes)}
-                </strong>{' '}
-                drive from <strong>{driveFromBase.baseName}</strong>
-              </span>
+          {/* Drive time & expected cost callouts */}
+          {(driveFromBase || destination.expectedCost) && (
+            <div className="flex flex-wrap gap-2">
+              {driveFromBase && (
+                <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3 py-2 text-xs font-medium text-emerald-900">
+                  <Clock className="h-4 w-4 shrink-0 text-emerald-700" />
+                  <span>
+                    <strong>
+                      ~{formatDuration(driveFromBase.durationMinutes)}
+                    </strong>{' '}
+                    drive from <strong>{driveFromBase.baseName}</strong>
+                  </span>
+                </div>
+              )}
+              {destination.expectedCost && (
+                <div className="flex items-center gap-1.5 rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs font-medium text-amber-950">
+                  <DollarSign className="h-4 w-4 shrink-0 text-amber-700" />
+                  <span>
+                    <strong>Cost:</strong> {destination.expectedCost}
+                  </span>
+                </div>
+              )}
             </div>
           )}
 

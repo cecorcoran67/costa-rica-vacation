@@ -49,6 +49,7 @@ export function AddDestinationPanel({
   const [lng, setLng] = useState('-84.0833');
   const [airportCode, setAirportCode] = useState('');
   const [description, setDescription] = useState('');
+  const [expectedCost, setExpectedCost] = useState('');
   const [photoUrl, setPhotoUrl] = useState('');
   const [hotel, setHotel] = useState('');
   const [tags, setTags] = useState('');
@@ -132,6 +133,7 @@ export function AddDestinationPanel({
       airportCode: airportCode.trim().toUpperCase() || undefined,
       description:
         description.trim() || `Custom destination in ${region || 'Costa Rica'}.`,
+      expectedCost: expectedCost.trim() || undefined,
       photos: photoUrl.trim() ? [photoUrl.trim()] : undefined,
       suggestedHotels: hotel.trim() ? [hotel.trim()] : [],
       tags: tags
@@ -321,6 +323,13 @@ export function AddDestinationPanel({
             value={tags}
             onChange={(e) => setTags(e.target.value)}
             placeholder="Tags: surf, beach, waterfall"
+            className="mb-1.5 w-full rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs text-stone-900 focus:border-emerald-500 focus:outline-none"
+          />
+          <input
+            type="text"
+            value={expectedCost}
+            onChange={(e) => setExpectedCost(e.target.value)}
+            placeholder="Expected cost (optional, e.g., ~$25 / person or Free)"
             className="mb-1.5 w-full rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs text-stone-900 focus:border-emerald-500 focus:outline-none"
           />
           <input

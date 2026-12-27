@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookmarkCheck,
   Clock,
+  DollarSign,
   Eye,
   EyeOff,
   FolderOpen,
@@ -88,6 +89,7 @@ function hydrateSavedDestinations(saved: Destination[]): Destination[] {
         ...d,
         wikiTitle: d.wikiTitle ?? def.wikiTitle,
         photoQuery: d.photoQuery ?? def.photoQuery,
+        expectedCost: d.expectedCost ?? def.expectedCost,
         longDescription: d.longDescription ?? def.longDescription,
         highlights: d.highlights?.length ? d.highlights : def.highlights,
         bestTimeToVisit: d.bestTimeToVisit ?? def.bestTimeToVisit,
@@ -1173,6 +1175,12 @@ export default function App() {
                                       driveFromBase.durationMinutes
                                     )}{' '}
                                     from {driveFromBase.shortLabel}
+                                  </span>
+                                )}
+                                {dest.expectedCost && (
+                                  <span className="inline-flex items-center gap-0.5 rounded-md bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900 border border-amber-200/70">
+                                    <DollarSign className="h-2.5 w-2.5 text-amber-700" />
+                                    {dest.expectedCost}
                                   </span>
                                 )}
                               </div>
