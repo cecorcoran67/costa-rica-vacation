@@ -113,7 +113,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4631,
     lng: -84.7289,
     wikiTitle: 'Arenal_Volcano_National_Park',
-    photoQuery: 'Arenal Volcano National Park lava trail',
+    photoQuery: 'Arenal Volcano lava Costa Rica',
     description:
       'Best close-up views of the Arenal Volcano cone and 1968 lava fields (~20 min from town).',
     longDescription:
@@ -176,7 +176,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     lat: 10.4488,
     lng: -84.7165,
     wikiTitle: 'Arenal_Volcano_National_Park',
-    photoQuery: 'Arenal rainforest trail Costa Rica',
+    photoQuery: 'Volcan Arenal Costa Rica',
     description:
       'Quieter alternative to the national park with primary rainforest trails and volcano viewpoints (~20 min).',
     longDescription:

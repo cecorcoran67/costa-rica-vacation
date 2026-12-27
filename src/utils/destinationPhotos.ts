@@ -31,6 +31,11 @@ const EXCLUDE_PATTERNS = [
   /diagram/i,
   /chart/i,
   /stamp/i,
+  /casent/i,
+  /specimen/i,
+  /holotype/i,
+  /herbarium/i,
+  /inbio/i,
 ];
 
 function isGoodPhoto(url: string, title = '', mime = ''): boolean {
