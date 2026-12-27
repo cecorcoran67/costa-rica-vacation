@@ -213,6 +213,20 @@ export default function App() {
     [destinations]
   );
 
+  const laFortunaDest = useMemo(
+    () => destinationsById.get('la-fortuna') ?? null,
+    [destinationsById]
+  );
+
+  const getDriveFromLaFortuna = (dest: Destination) => {
+    if (!laFortunaDest || dest.id === laFortunaDest.id) return null;
+    const est = estimateTravel(laFortunaDest, dest, 'drive');
+    return {
+      distanceKm: est.distanceKm,
+      durationMinutes: est.durationMinutes,
+    };
+  };
+
   // Compute immediate baseline estimates for each leg, overlaid with OSRM live routes when ready
   const legEstimates = useMemo<TravelEstimate[]>(() => {
     const list: TravelEstimate[] = [];
@@ -1061,6 +1075,7 @@ export default function App() {
                       const isDraggingThis =
                         activeDrag?.payload.type === 'available' &&
                         activeDrag.payload.destinationId === dest.id;
+                      const driveFromLF = getDriveFromLaFortuna(dest);
 
                       return (
                         <div
@@ -1119,9 +1134,19 @@ export default function App() {
                                   </span>
                                 )}
                               </div>
-                              <div className="mt-0.5 flex items-center gap-1 text-[11px] text-stone-500">
-                                <MapPin className="h-3 w-3 shrink-0 text-stone-400" />
-                                <span>{dest.region}</span>
+                              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-stone-500">
+                                <span className="inline-flex items-center gap-1">
+                                  <MapPin className="h-3 w-3 shrink-0 text-stone-400" />
+                                  <span>{dest.region}</span>
+                                </span>
+                                {driveFromLF && (
+                                  <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200/70">
+                                    <Route className="h-2.5 w-2.5 text-emerald-700" />
+                                    {driveFromLF.distanceKm} km ·{' '}
+                                    {formatDuration(driveFromLF.durationMinutes)}{' '}
+                                    from La Fortuna
+                                  </span>
+                                )}
                               </div>
                               {dest.description && (
                                 <p className="mt-1 line-clamp-1 text-[11px] text-stone-500">
@@ -1225,6 +1250,7 @@ export default function App() {
               ? { stop: stops[detailStopIndex], index: detailStopIndex }
               : undefined
           }
+          driveFromLaFortuna={getDriveFromLaFortuna(detailDestination)}
           onAddToTrip={() => handleAddToTrip(detailDestination.id)}
           onEditStop={
             detailStopIndex >= 0

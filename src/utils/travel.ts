@@ -101,11 +101,11 @@ export function estimateTravel(
 
   // Drive mode heuristic tuned for Costa Rica roads
   const roadFactor = 1.42;
-  const distanceKm = Math.max(5, Math.round(straightKm * roadFactor));
-  // Average speed ~46 km/h in Costa Rica (mountain passes, two-lane highways)
-  const avgSpeedKmh = distanceKm > 150 ? 50 : 44;
+  const distanceKm = Math.max(1, Math.round(straightKm * roadFactor));
+  // Average speed ~44-50 km/h in Costa Rica (slower on local town/park access roads)
+  const avgSpeedKmh = distanceKm < 15 ? 36 : distanceKm > 150 ? 50 : 44;
   const rawMinutes = (distanceKm / avgSpeedKmh) * 60;
-  const durationMinutes = Math.max(15, Math.round(rawMinutes / 5) * 5);
+  const durationMinutes = Math.max(5, Math.round(rawMinutes / 5) * 5);
 
   return {
     mode: 'drive',
