@@ -1141,8 +1141,7 @@ export default function App() {
                                 </span>
                                 {driveFromLF && (
                                   <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200/70">
-                                    <Route className="h-2.5 w-2.5 text-emerald-700" />
-                                    {driveFromLF.distanceKm} km ·{' '}
+                                    <Clock className="h-2.5 w-2.5 text-emerald-700" />
                                     {formatDuration(driveFromLF.durationMinutes)}{' '}
                                     from La Fortuna
                                   </span>

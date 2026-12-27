@@ -1,4 +1,4 @@
-import { Clock, Route } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import type { TravelEstimate } from '../types';
 import { formatDuration } from '../utils/travel';
 
@@ -37,20 +37,14 @@ export function TransitLegConnector({
         }`}
       >
         {estimate ? (
-          <>
-            <span
-              className={`inline-flex items-center gap-1.5 text-[11px] font-semibold ${
-                isFlight ? 'text-orange-700' : 'text-emerald-800'
-              }`}
-            >
-              <Clock className="h-3 w-3" />
-              {formatDuration(estimate.durationMinutes)}
-            </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-500">
-              <Route className="h-3 w-3" />
-              {estimate.distanceKm.toLocaleString()} km
-            </span>
-          </>
+          <span
+            className={`inline-flex items-center gap-1.5 text-[11px] font-semibold ${
+              isFlight ? 'text-orange-700' : 'text-emerald-800'
+            }`}
+          >
+            <Clock className="h-3 w-3" />
+            {formatDuration(estimate.durationMinutes)}
+          </span>
         ) : (
           <span className="text-[11px] text-stone-400">Calculating…</span>
         )}

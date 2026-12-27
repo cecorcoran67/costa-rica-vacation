@@ -5,12 +5,12 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Clock,
   ImageOff,
   MapPin,
   Pencil,
   Plane,
   Plus,
-  Route,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -224,16 +224,15 @@ export function DestinationDetailModal({
             </div>
           )}
 
-          {/* Driving distance from La Fortuna / Arenal */}
+          {/* Drive time from La Fortuna / Arenal */}
           {driveFromLaFortuna && (
             <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5 py-2 text-xs font-medium text-emerald-900">
-              <Route className="h-4 w-4 shrink-0 text-emerald-700" />
+              <Clock className="h-4 w-4 shrink-0 text-emerald-700" />
               <span>
                 <strong>
-                  ~{driveFromLaFortuna.distanceKm.toLocaleString()} km
+                  ~{formatDuration(driveFromLaFortuna.durationMinutes)}
                 </strong>{' '}
-                ({formatDuration(driveFromLaFortuna.durationMinutes)} drive) from{' '}
-                <strong>La Fortuna / Arenal</strong>
+                drive from <strong>La Fortuna / Arenal</strong>
               </span>
             </div>
           )}
