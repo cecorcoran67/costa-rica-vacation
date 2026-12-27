@@ -24,7 +24,7 @@ import {
 interface DestinationDetailModalProps {
   destination: Destination;
   stopInfo?: { stop: ItineraryStop; index: number };
-  driveFromLaFortuna?: { distanceKm: number; durationMinutes: number } | null;
+  driveFromBase?: { baseName: string; durationMinutes: number } | null;
   onAddToTrip: () => void;
   onEditStop?: () => void;
   onSelectHotel?: (hotel: string) => void;
@@ -34,7 +34,7 @@ interface DestinationDetailModalProps {
 export function DestinationDetailModal({
   destination,
   stopInfo,
-  driveFromLaFortuna,
+  driveFromBase,
   onAddToTrip,
   onEditStop,
   onSelectHotel,
@@ -224,15 +224,15 @@ export function DestinationDetailModal({
             </div>
           )}
 
-          {/* Drive time from La Fortuna / Arenal */}
-          {driveFromLaFortuna && (
+          {/* Drive time from nearest itinerary base */}
+          {driveFromBase && (
             <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5 py-2 text-xs font-medium text-emerald-900">
               <Clock className="h-4 w-4 shrink-0 text-emerald-700" />
               <span>
                 <strong>
-                  ~{formatDuration(driveFromLaFortuna.durationMinutes)}
+                  ~{formatDuration(driveFromBase.durationMinutes)}
                 </strong>{' '}
-                drive from <strong>La Fortuna / Arenal</strong>
+                drive from <strong>{driveFromBase.baseName}</strong>
               </span>
             </div>
           )}

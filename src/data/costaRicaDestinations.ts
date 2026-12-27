@@ -400,6 +400,230 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     suggestedHotels: ['Day stop from La Fortuna'],
     tags: ['la fortuna', 'coffee', 'chocolate', 'cacao', 'culture', 'food'],
   },
+  // --- Playa Blanca / Central Pacific Spots (within 1 hr drive) ---
+  {
+    id: 'playa-mantas',
+    name: 'Playa Mantas',
+    region: 'Playa Blanca / Central Pacific',
+    lat: 9.6986,
+    lng: -84.6556,
+    photoQuery: 'Playa Mantas Costa Rica',
+    description:
+      'Calm, family-friendly cove right next to Playa Blanca — walkable to Playa Blanca at low tide (~5 min).',
+    longDescription:
+      'A gentle, shaded Pacific bay immediately adjacent to Punta Leona and Playa Blanca. Known for calm swimming water, scarlet macaws in the almond trees, and easy access — a great backup beach if Playa Blanca parking is restricted.',
+    highlights: [
+      'Calm, swimmable bay right beside Playa Blanca',
+      'Walk across the rocky headland to Playa Blanca at low tide',
+      'Great backup beach with easier public access',
+    ],
+    bestTimeToVisit: 'Morning or low tide',
+    suggestedHotels: ['Day stop from Playa Blanca / Punta Leona'],
+    tags: ['playa blanca', 'beach', 'swimming', 'calm', 'pacific'],
+  },
+  {
+    id: 'villa-caletas-amphitheater',
+    name: 'Villa Caletas Amphitheater (Sunset Point)',
+    region: 'Playa Blanca / Central Pacific',
+    lat: 9.6716,
+    lng: -84.6512,
+    photoQuery: 'Villa Caletas Costa Rica sunset',
+    description:
+      'Cliffside Greek-style amphitheater 1,100 ft above the Pacific — iconic sunset cocktails & dining (~10 min).',
+    longDescription:
+      'Perched dramatically on a rainforest hilltop overlooking the Gulf of Nicoya and Herradura Bay, Villa Caletas’ open-air amphitheater is one of the most unforgettable sunset and farewell dinner spots on the Central Pacific coast.',
+    highlights: [
+      'Panoramic Pacific & Gulf of Nicoya sunset views',
+      'Live music, cocktails & upscale farewell dinner setting',
+      'Only 10 minutes from Playa Blanca / Punta Leona',
+    ],
+    bestTimeToVisit: 'Late afternoon for sunset (arrive by 4:45 PM)',
+    suggestedHotels: ['Villa Caletas Hotel'],
+    tags: ['playa blanca', 'sunset', 'dining', 'views', 'romantic'],
+  },
+  {
+    id: 'los-suenos-marina',
+    name: 'Los Sueños Resort & Marina',
+    region: 'Playa Blanca / Central Pacific',
+    lat: 9.654,
+    lng: -84.6626,
+    photoQuery: 'Los Suenos Marina Herradura Costa Rica',
+    description:
+      'Safe Harbor Marina launch point for Costa Cat Tortuga Island, waterfront dining & sportfishing (~15 min).',
+    longDescription:
+      'Home to Safe Harbor Marina (where the Costa Cat Cruises catamaran departs for Tortuga Island at 7:45 AM), plus a vibrant Marina Village with waterfront restaurants, coffee shops, championship golf, and world-class sportfishing charters.',
+    highlights: [
+      'Costa Cat Cruises check-in (7:15 AM) for Tortuga Island',
+      'Waterfront Marina Village restaurants & cafes',
+      'Championship La Iguana golf course & yacht charters',
+    ],
+    bestTimeToVisit: 'Thu, Apr 8 morning (catamaran) or evening dinner',
+    suggestedHotels: ['Los Sueños Marriott Ocean & Golf Resort'],
+    tags: ['playa blanca', 'marina', 'dining', 'catamaran', 'fishing'],
+  },
+  {
+    id: 'playa-herradura',
+    name: 'Playa Herradura',
+    region: 'Playa Blanca / Central Pacific',
+    lat: 9.6518,
+    lng: -84.6542,
+    photoQuery: 'Playa Herradura Costa Rica',
+    description:
+      'Sheltered horseshoe bay with beachfront seafood restaurants, kayaking & paddleboarding (~15 min).',
+    longDescription:
+      'A picturesque crescent-shaped bay protected from heavy Pacific swells, lined with palm trees and casual toes-in-the-sand seafood restaurants like El Pelícano. Ideal for relaxed kayaking, paddleboarding, and sunset drinks.',
+    highlights: [
+      'Calm horseshoe bay great for SUP & kayaking',
+      'Casual beachfront ceviche & seafood dining',
+      'Minutes from Los Sueños Marina',
+    ],
+    bestTimeToVisit: 'Late morning or sunset dinner',
+    suggestedHotels: ['Day stop from Playa Blanca / Punta Leona'],
+    tags: ['playa blanca', 'beach', 'dining', 'kayaking', 'calm'],
+  },
+  {
+    id: 'vista-los-suenos-adventure',
+    name: 'Vista Los Sueños Adventure Park',
+    region: 'Playa Blanca / Central Pacific',
+    lat: 9.668,
+    lng: -84.642,
+    photoQuery: 'Herradura Costa Rica rainforest',
+    description:
+      'Canopy zip-lining, ATV jungle & waterfall tours, chocolate experience, and horseback riding (~15 min).',
+    longDescription:
+      'A well-run coastal rainforest adventure park right between Punta Leona and Herradura offering ocean-view zip lines, guided ATV rides to hidden waterfalls, horseback riding, and a hands-on Costa Rican chocolate tour.',
+    highlights: [
+      'Ocean-view canopy zip-line course',
+      'Guided ATV rainforest & waterfall excursions',
+      'Horseback riding & chocolate tasting tours',
+    ],
+    bestTimeToVisit: 'Morning half-day tour',
+    suggestedHotels: ['Day stop from Playa Blanca / Punta Leona'],
+    tags: ['playa blanca', 'zip-line', 'atv', 'adventure', 'horseback'],
+  },
+  {
+    id: 'carara-national-park',
+    name: 'Carara National Park',
+    region: 'Playa Blanca / Central Pacific',
+    lat: 9.7805,
+    lng: -84.6054,
+    wikiTitle: 'Carara_National_Park',
+    photoQuery: 'Carara National Park Costa Rica scarlet macaw',
+    description:
+      'Transition rainforest park famous for wild scarlet macaws, monkeys, and easy paved trails (~20 min).',
+    longDescription:
+      'Where dry tropical forest meets humid Pacific rainforest, Carara National Park is one of Costa Rica’s best birdwatching sanctuaries and home to one of the largest wild populations of scarlet macaws. Includes an accessible universal loop trail.',
+    highlights: [
+      'Prime wild scarlet macaw & toucan spotting',
+      'Easy shaded rainforest loop trails (1–2 hours)',
+      'Easy stop on the drive to or from SJO airport',
+    ],
+    bestTimeToVisit: 'Early morning (7:00–10:00 AM) for peak bird activity',
+    suggestedHotels: ['Day stop from Playa Blanca / Punta Leona'],
+    tags: ['playa blanca', 'national park', 'wildlife', 'macaws', 'hiking'],
+  },
+  {
+    id: 'tarcoles-crocodile-safari',
+    name: 'Tárcoles River Crocodile Safari',
+    region: 'Playa Blanca / Central Pacific',
+    lat: 9.7897,
+    lng: -84.6119,
+    wikiTitle: 'Tárcoles_River',
+    photoQuery: 'Tarcoles River crocodiles Costa Rica',
+    description:
+      'Famous Crocodile Bridge lookout & mangrove riverboat safari spotting giant American crocodiles (~20 min).',
+    longDescription:
+      'Just north of Carara National Park, the Tárcoles River hosts one of the highest concentrations of giant American crocodiles in Central America. Stop briefly at the bridge or take a 2-hour covered mangrove boat safari.',
+    highlights: [
+      'Close-up covered boat safari through coastal mangroves',
+      'Spot 12–15 ft American crocodiles & scarlet macaws',
+      'Easy add-on right off Route 34 on the way to/from SJO',
+    ],
+    bestTimeToVisit: 'Morning boat tour or quick bridge stop',
+    suggestedHotels: ['Day stop from Playa Blanca / Punta Leona'],
+    tags: ['playa blanca', 'wildlife', 'crocodiles', 'boat safari', 'river'],
+  },
+  {
+    id: 'jaco-beach-el-miro',
+    name: 'Jacó Beach & El Miro Viewpoint',
+    region: 'Playa Blanca / Central Pacific',
+    lat: 9.615,
+    lng: -84.629,
+    wikiTitle: 'Jacó,_Costa_Rica',
+    photoQuery: 'Jaco Beach Costa Rica',
+    description:
+      'Lively surf town with great dining, boutiques, and the El Miro hilltop sunset hike (~20 min).',
+    longDescription:
+      'The Central Pacific’s main beach town offering a long surfable shoreline, craft breweries, cafés, and shopping. Hike the forested trail up to El Miro’s graffiti-covered hilltop ruins for sweeping views over Jacó Bay.',
+    highlights: [
+      'El Miro hilltop trail for panoramic ocean views & macaws',
+      'Wide selection of restaurants, cafés & surf shops',
+      'Beginner-friendly surf lessons along the main beach',
+    ],
+    bestTimeToVisit: 'Morning hike or evening dinner in town',
+    suggestedHotels: ['Day stop from Playa Blanca / Punta Leona'],
+    tags: ['playa blanca', 'beach', 'surf', 'dining', 'hiking'],
+  },
+  {
+    id: 'bijagual-waterfall',
+    name: 'Bijagual Waterfall (Catarata Bijagual)',
+    region: 'Playa Blanca / Central Pacific',
+    lat: 9.7365,
+    lng: -84.5698,
+    photoQuery: 'Catarata Bijagual Costa Rica waterfall',
+    description:
+      'Towering 200-meter jungle waterfall in the coastal mountains behind Carara (~30 min).',
+    longDescription:
+      'One of Costa Rica’s tallest waterfalls (nearly 200 meters), hidden in primary rainforest hills above the Central Pacific coast. Reach the base pools via a steep scenic rainforest hike or guided horseback ride.',
+    highlights: [
+      'Dramatic 200 m waterfall surrounded by untouched jungle',
+      'Refreshing swimming holes at the base of the falls',
+      'Hike or horseback ride through mountain trails',
+    ],
+    bestTimeToVisit: 'Morning hike (bring sturdy trail shoes)',
+    suggestedHotels: ['Day stop from Playa Blanca / Punta Leona'],
+    tags: ['playa blanca', 'waterfall', 'hiking', 'nature', 'swimming'],
+  },
+  {
+    id: 'playa-hermosa-jaco',
+    name: 'Playa Hermosa (Surf Beach & Refuge)',
+    region: 'Playa Blanca / Central Pacific',
+    lat: 9.5668,
+    lng: -84.5906,
+    photoQuery: 'Playa Hermosa Jaco Costa Rica',
+    description:
+      'World-class black-sand surf break & sea turtle refuge with laid-back beachfront bars (~30 min).',
+    longDescription:
+      'Just south of Jacó, Playa Hermosa is a dramatic, uncrowded dark-sand beach famous for powerful consistent surf breaks and protected olive ridley sea turtle nesting. Great for watching expert surfers over sunset drinks.',
+    highlights: [
+      'Watch pro surfers ride powerful Pacific swells',
+      'Uncrowded dark-sand shoreline & wildlife refuge',
+      'Relaxed beachfront restaurants like Vida Hermosa',
+    ],
+    bestTimeToVisit: 'Late afternoon for surf watching & sunset',
+    suggestedHotels: ['Day stop from Playa Blanca / Punta Leona'],
+    tags: ['playa blanca', 'beach', 'surf', 'sunset', 'quiet'],
+  },
+  {
+    id: 'playa-esterillos-oeste',
+    name: 'Playa Esterillos Oeste (Mermaid Statue)',
+    region: 'Playa Blanca / Central Pacific',
+    lat: 9.527,
+    lng: -84.513,
+    photoQuery: 'Playa Esterillos Oeste Costa Rica',
+    description:
+      'Quiet surf beach known for its iconic bronze mermaid statue on the reef & low-tide pools (~40 min).',
+    longDescription:
+      'A peaceful, off-the-beaten-path coastal stretch south of Playa Hermosa. At low tide, rocky reefs reveal natural warm tide pools and the famous La Sirena bronze mermaid statue perched in the surf.',
+    highlights: [
+      'Iconic La Sirena bronze mermaid statue out on the reef',
+      'Natural warm tide pools at low tide',
+      'Long, quiet palm-fringed beach for shoreline walks',
+    ],
+    bestTimeToVisit: 'Low tide (check tide chart for tide pools & mermaid)',
+    suggestedHotels: ['Day stop from Playa Blanca / Punta Leona'],
+    tags: ['playa blanca', 'beach', 'tide pools', 'quiet', 'surf'],
+  },
 ];
 
 export const DEFAULT_STARTER_STOPS: ItineraryStop[] = [

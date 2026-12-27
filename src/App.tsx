@@ -219,13 +219,39 @@ export default function App() {
     [destinationsById]
   );
 
-  const getDriveFromLaFortuna = (dest: Destination) => {
-    if (!laFortunaDest || dest.id === laFortunaDest.id) return null;
-    const est = estimateTravel(laFortunaDest, dest, 'drive');
-    return {
-      distanceKm: est.distanceKm,
-      durationMinutes: est.durationMinutes,
-    };
+  const playaBlancaDest = useMemo(
+    () => destinationsById.get('playa-blanca-punta-leona') ?? null,
+    [destinationsById]
+  );
+
+  const getDriveFromNearestBase = (dest: Destination) => {
+    const candidates: Array<{
+      baseName: string;
+      shortLabel: string;
+      durationMinutes: number;
+    }> = [];
+
+    if (laFortunaDest && dest.id !== laFortunaDest.id) {
+      const est = estimateTravel(laFortunaDest, dest, 'drive');
+      candidates.push({
+        baseName: 'La Fortuna / Arenal',
+        shortLabel: 'La Fortuna',
+        durationMinutes: est.durationMinutes,
+      });
+    }
+
+    if (playaBlancaDest && dest.id !== playaBlancaDest.id) {
+      const est = estimateTravel(playaBlancaDest, dest, 'drive');
+      candidates.push({
+        baseName: 'Playa Blanca / Punta Leona',
+        shortLabel: 'Playa Blanca',
+        durationMinutes: est.durationMinutes,
+      });
+    }
+
+    if (candidates.length === 0) return null;
+    candidates.sort((a, b) => a.durationMinutes - b.durationMinutes);
+    return candidates[0];
   };
 
   // Compute immediate baseline estimates for each leg, overlaid with OSRM live routes when ready
@@ -1076,7 +1102,7 @@ export default function App() {
                       const isDraggingThis =
                         activeDrag?.payload.type === 'available' &&
                         activeDrag.payload.destinationId === dest.id;
-                      const driveFromLF = getDriveFromLaFortuna(dest);
+                      const driveFromBase = getDriveFromNearestBase(dest);
 
                       return (
                         <div
@@ -1140,11 +1166,13 @@ export default function App() {
                                   <MapPin className="h-3 w-3 shrink-0 text-stone-400" />
                                   <span>{dest.region}</span>
                                 </span>
-                                {driveFromLF && (
+                                {driveFromBase && (
                                   <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200/70">
                                     <Clock className="h-2.5 w-2.5 text-emerald-700" />
-                                    {formatDuration(driveFromLF.durationMinutes)}{' '}
-                                    from La Fortuna
+                                    {formatDuration(
+                                      driveFromBase.durationMinutes
+                                    )}{' '}
+                                    from {driveFromBase.shortLabel}
                                   </span>
                                 )}
                               </div>
@@ -1250,7 +1278,7 @@ export default function App() {
               ? { stop: stops[detailStopIndex], index: detailStopIndex }
               : undefined
           }
-          driveFromLaFortuna={getDriveFromLaFortuna(detailDestination)}
+          driveFromBase={getDriveFromNearestBase(detailDestination)}
           onAddToTrip={() => handleAddToTrip(detailDestination.id)}
           onEditStop={
             detailStopIndex >= 0
