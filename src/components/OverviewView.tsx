@@ -76,6 +76,24 @@ export function OverviewView({
     return nights;
   }, [stops]);
 
+  const dateRangeLabel = useMemo(() => {
+    const startRaw = stops[0]?.arrivalDateTime;
+    const endRaw = stops[stops.length - 1]?.departureDateTime;
+    if (!startRaw || !endRaw) return 'Costa Rica Trip';
+    const start = new Date(startRaw);
+    const end = new Date(endRaw);
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
+      return 'Costa Rica Trip';
+    }
+    const fmt = (d: Date) =>
+      d.toLocaleDateString(undefined, {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+      });
+    return `${fmt(start)} – ${fmt(end)}`;
+  }, [stops]);
+
   const outboundFlightNote = stops[0]?.notes;
   const returnFlightNote = stops[stops.length - 1]?.notes;
 
@@ -129,13 +147,13 @@ export function OverviewView({
     {
       key: 'Playa Blanca' as const,
       title: 'Playa Blanca / Punta Leona Options',
-      subtitle: 'Tue, Apr 6 – Sat, Apr 10 · Tortuga Island catamaran, beaches & wildlife',
+      subtitle: 'Tue, Apr 6 – Thu, Apr 8 · Wed Tortuga Island catamaran, beaches & wildlife',
       items: groupedOptions['Playa Blanca'],
     },
     {
       key: 'SJO' as const,
       title: 'San José / SJO Evening Options',
-      subtitle: 'Fri, Apr 9 late afternoon & evening · Dining, parks & nightlife near Route 27',
+      subtitle: 'Thu, Apr 8 late afternoon & evening · Farewell dinner, casino & parks near Route 27',
       items: groupedOptions['SJO'],
     },
   ].filter(
@@ -151,7 +169,7 @@ export function OverviewView({
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-emerald-100 backdrop-blur-xs">
                 <Calendar className="h-3.5 w-3.5" />
-                Sat, Apr 3 – Sat, Apr 10 · {totalNights} Nights
+                {dateRangeLabel} · {totalNights} Nights
               </div>
               <h2 className="mt-2.5 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
                 {tripTitle}
@@ -207,7 +225,7 @@ export function OverviewView({
                   </div>
                   <div className="min-w-0">
                     <div className="text-[10px] font-bold tracking-wide text-emerald-200 uppercase">
-                      Return · Sat, Apr 10
+                      Return Overnight · Thu, Apr 8 – Fri, Apr 9
                     </div>
                     <div className="leading-snug font-semibold text-white">
                       {returnFlightNote}

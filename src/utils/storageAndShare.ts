@@ -8,8 +8,8 @@ import type {
 } from '../types';
 import { formatDuration, formatNiceDateTime } from './travel';
 
-const DESTINATIONS_KEY = 'cr_planner_destinations_v12';
-const STOPS_KEY = 'cr_planner_stops_v8';
+const DESTINATIONS_KEY = 'cr_planner_destinations_v13';
+const STOPS_KEY = 'cr_planner_stops_v9';
 const TRIP_TITLE_KEY = 'cr_planner_trip_title_v1';
 
 function ensureStopIds(stops: ItineraryStop[]): ItineraryStop[] {

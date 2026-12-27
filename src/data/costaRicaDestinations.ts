@@ -11,15 +11,15 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     wikiTitle: 'San_José,_Costa_Rica',
     photoQuery: 'Juan Santamaria International Airport San Jose Costa Rica',
     description:
-      'Juan Santamaría International Airport (SJO) — April 3 arrival and April 10 departure hub.',
+      'Juan Santamaría International Airport (SJO) — April 3 arrival and April 8–9 overnight return hub.',
     longDescription:
-      'Arrival and return gateway for your April 3–10 Costa Rica trip via Delta nonstop ATL ↔ SJO. Clear Central Valley traffic before late afternoon on Sat, Apr 3 heading north to La Fortuna. Because Monteverde is dropped, consider a Poás Volcano or Central Valley highland stop on arrival or departure if your group wants cool mountain air.',
+      'Arrival and return gateway for your April 3–9 Costa Rica trip via Delta nonstop ATL ↔ SJO. Clear Central Valley traffic before late afternoon on Sat, Apr 3 heading north to La Fortuna. Return to the San José / Escazú area Thursday late afternoon (Apr 8) for a farewell dinner and a stress-free 15–20 min drive to SJO on Friday morning.',
     highlights: [
       'Sat, Apr 3: Delta ATL → SJO lands 1:33 PM; clear valley traffic heading north',
-      'Sat, Apr 10: Morning coffee/swim at coast, drive back to SJO for 1:16 PM flight',
-      'Optional high-elevation backup: Poás Volcano or Central Valley coffee estate',
+      'Thu, Apr 8 evening: Return to Escazú / San José for farewell dinner & Grand Casino',
+      'Fri, Apr 9: Relaxed 15–20 min morning drive to SJO for return flight to ATL',
     ],
-    bestTimeToVisit: 'April 3 (Arrival) & April 10 (Departure)',
+    bestTimeToVisit: 'April 3 (Arrival) & April 8–9 (Overnight Return)',
     suggestedHotels: [
       'Costa Rica Marriott Hacienda Belén',
       'Hotel Grano de Oro',
@@ -64,17 +64,16 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     wikiTitle: 'Garabito',
     photoQuery: 'Playa Blanca Punta Leona Costa Rica',
     description:
-      '4 nights (Apr 6–10): Central Pacific white-sand cove, Costa Cat Tortuga Island catamaran & relaxing beach days.',
+      '2 nights (Apr 6–8): Central Pacific white-sand cove, Wed Costa Cat Tortuga Island catamaran & beach relaxation.',
     longDescription:
-      'Your 4-night Central Pacific coastal base (Tue, Apr 6 – Sat, Apr 10), arriving a day early for extra beach/pool time and offering an easier return drive to SJO than Manuel Antonio. Features Thursday’s full-day Costa Cat Cruises catamaran to Tortuga Island from Safe Harbor Marina, Los Sueños Resort (check-in 7:15 AM, depart 7:45 AM, return 3:45 PM; ~45-min crossing each way). Note (late 2026): Public parking and visitor access at Playa Blanca / Punta Leona faced restrictions and a temporary court-ordered suspension pending impact studies — confirm current open status and backup beach/pool options (Playa Mantas or resort access) before locking lodging.',
+      'Your 2-night Central Pacific coastal base (Tue, Apr 6 – Thu, Apr 8), featuring Wednesday’s full-day Costa Cat Cruises catamaran to Tortuga Island from Safe Harbor Marina, Los Sueños Resort (check-in 7:15 AM, depart 7:45 AM, return 3:45 PM; ~45-min crossing each way) and a relaxed Thursday morning beach/pool session before driving back to San José / Escazú late afternoon. Note (late 2026): Public parking and visitor access at Playa Blanca / Punta Leona faced restrictions pending impact studies — confirm current open status and backup beach/pool options (Playa Mantas or resort access).',
     highlights: [
-      'Tue, Apr 6: Drive south to Central Pacific; afternoon beach & pool time',
-      'Wed, Apr 7: Full coastal beach, pool & wildlife day',
-      'Thu, Apr 8: Costa Cat Tortuga Island catamaran (snorkeling, banana boat, hike, lunch)',
-      'Fri, Apr 9: Recovery beach/pool day, wildlife spotting & farewell dinner (check tides)',
+      'Tue, Apr 6: Drive south to Central Pacific; afternoon beach/pool & sunset dinner',
+      'Wed, Apr 7: Costa Cat Tortuga Island catamaran (snorkeling, banana boat, hike, lunch)',
+      'Thu, Apr 8: Morning beach/pool & depart ~3:00 PM for San José / Escazú',
       'Verify before April: Playa Blanca access/parking status & Costa Cat pickup/boat assignment',
     ],
-    bestTimeToVisit: 'Tue, Apr 6 – Sat, Apr 10 (4 nights)',
+    bestTimeToVisit: 'Tue, Apr 6 – Thu, Apr 8 (2 nights)',
     suggestedHotels: [
       'Hotel Punta Leona Beach Club & Nature Resort',
       'Villa Caletas Hotel',
@@ -92,16 +91,16 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     wikiTitle: 'Tortuga_Island_(Costa_Rica)',
     photoQuery: 'Isla Tortuga Costa Rica',
     description:
-      'Thu, Apr 8 add-on: Full-day Costa Cat Cruises catamaran from Safe Harbor Marina, Los Sueños (7:15 AM check-in – 3:45 PM return).',
+      'Wed, Apr 7 add-on: Full-day Costa Cat Cruises catamaran from Safe Harbor Marina, Los Sueños (7:15 AM check-in – 3:45 PM return).',
     longDescription:
-      'Full-day island excursion departing from Safe Harbor Marina at Los Sueños Resort (~15 min from Punta Leona). Check-in at 7:15 AM, catamaran departure at 7:45 AM (~45-minute crossing each way), and return at 3:45 PM. Includes snorkeling, banana boat ride, island hike, and beach lunch. Confirm before April whether your Punta Leona / Playa Blanca stay requires an extra transfer fee and which Costa Cat vessel is operating on April 8.',
+      'Full-day island excursion departing from Safe Harbor Marina at Los Sueños Resort (~15 min from Punta Leona). Check-in at 7:15 AM, catamaran departure at 7:45 AM (~45-minute crossing each way), and return at 3:45 PM. Includes snorkeling, banana boat ride, island hike, and beach lunch. Confirm before April whether your Punta Leona / Playa Blanca stay requires an extra transfer fee and which Costa Cat vessel is operating on April 7.',
     highlights: [
       'Check-in 7:15 AM at Safe Harbor Marina, Los Sueños Resort',
       'Departure 7:45 AM · Return 3:45 PM (~45-minute catamaran crossing each way)',
       'Snorkeling, banana boat, island trail hike & lunch included',
-      'Verify Punta Leona transfer/pickup fee & vessel assignment for Apr 8',
+      'Verify Punta Leona transfer/pickup fee & vessel assignment for Apr 7',
     ],
-    bestTimeToVisit: 'Thu, Apr 8 (Full-day catamaran add-on)',
+    bestTimeToVisit: 'Wed, Apr 7 (Full-day catamaran add-on)',
     expectedCost: '~$155–$165 / person (catamaran, lunch & snorkel)',
     suggestedHotels: ['Day excursion from Playa Blanca / Punta Leona'],
     tags: ['island', 'catamaran', 'snorkeling', 'excursion', 'costa cat'],
@@ -770,18 +769,19 @@ export const DEFAULT_STARTER_STOPS: ItineraryStop[] = [
     destinationId: 'playa-blanca-punta-leona',
     hotel: 'Hotel Punta Leona Beach Club & Nature Resort',
     arrivalDateTime: '2027-04-06T12:30',
-    departureDateTime: '2027-04-10T09:00',
+    departureDateTime: '2027-04-08T15:00',
     transportToNext: 'drive',
     notes:
-      'Apr 6: Arrive & beach/pool · Apr 7: Full beach day · Apr 8: Costa Cat Tortuga Island (7:15 AM–3:45 PM) · Apr 9: Recovery & farewell dinner',
+      'Apr 6: Arrive & beach/pool · Apr 7: Costa Cat Tortuga Island (7:15 AM–3:45 PM) · Apr 8: Morning beach, depart ~3 PM for San José',
   },
   {
     id: 'stop-sjo-ret',
     destinationId: 'san-jose',
-    hotel: '',
-    arrivalDateTime: '2027-04-10T10:45',
-    departureDateTime: '2027-04-10T13:16',
+    hotel: 'AC Hotel San José Escazú',
+    arrivalDateTime: '2027-04-08T16:45',
+    departureDateTime: '2027-04-09T11:00',
     transportToNext: 'drive',
-    notes: 'Delta Nonstop SJO → ATL · 1:16 PM – 7:25 PM (4h 9m)',
+    notes:
+      'Thu evening: Escazú / Barrio Escalante / Grand Casino · Fri, Apr 9: Easy 15–20m morning drive to SJO for flight home',
   },
 ];
